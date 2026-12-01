@@ -88,7 +88,8 @@ getting the files from a trusted release.
 ## Check the extracted package
 
 Extract the x64 ZIP into a fresh folder with spaces in its name. From the
-repository root, point the startup check at the folder containing Sable.exe:
+repository root, point the startup check at the folder containing
+SableReader.exe:
 
 ```powershell
 ./scripts/smoke.ps1 -Directory 'C:\path\to\extracted\Sable-folder' `
@@ -105,17 +106,17 @@ Microsoft's Windows App Runtime, which the build PC already has, so the
 smoke check can't show what happens without it.
 
 On a clean Windows PC or VM without Visual Studio or any Windows App
-Runtime, use a standard account and extract the ZIP. Run Sable.exe first
-without the runtime: it should say which runtime version and architecture
-it needs and offer Microsoft's download page, then exit. Record the exact
-message. Install that runtime from the page as the standard user, then
-repeat opening, rendering, Find/copy, Save a Copy, Settings and print
-preview.
-Record Windows version/build, architecture, package hash and result. Do not
-turn off Windows protections to make the check pass. If Windows blocks an
-unsigned build, record the exact message; signing/distribution is an owner
-decision. Run the ARM64 package on actual Windows on ARM as a separate check.
-Compilation on the x64 host is not an ARM64 runtime check.
+Runtime, use a standard account and extract the ZIP. Run SableReader.exe
+first without the runtime: it should say which runtime version and
+architecture it needs and offer Microsoft's download page, then exit.
+Record the exact message. Install that runtime from the page as the
+standard user, then repeat opening, rendering, Find/copy, Save a Copy,
+Settings and print preview. Record Windows version/build, architecture,
+package hash and result. Do not turn off Windows protections to make the
+check pass. If Windows blocks an unsigned build, record the exact message;
+signing/distribution is an owner decision. Run the ARM64 package on actual
+Windows on ARM as a separate check. Compilation on the x64 host is not an
+ARM64 runtime check.
 
 ## Installer check
 

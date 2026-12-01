@@ -47,7 +47,9 @@ SetCompressor /SOLID lzma
 !include "FileFunc.nsh"
 
 !define APP "Sable"
-!define EXE "Sable.exe"
+!define EXE "SableReader.exe"
+; what v1.0.0-alpha.1 installed the app as
+!define LEGACY_EXE "Sable.exe"
 !define PUBLISHER "Abhilash Kar"
 !define URL "https://github.com/abhilxsh07/sable"
 !define UNINSTALLER "Uninstall Sable.exe"
@@ -120,7 +122,7 @@ Var RuntimeMissing
 
 !insertmacro MUI_LANGUAGE "English"
 
-; a running Sable.exe can't be opened for writing, so this tells us whether
+; a running ${EXE} can't be opened for writing, so this tells us whether
 ; files can be replaced
 !macro WaitForClosedSable un
 	Function ${un}WaitForClosedSable
@@ -224,6 +226,19 @@ Function RemoveEarlierInstall
 	ReadRegStr $0 HKCU "${UNINSTALL_KEY}" "InstallLocation"
 	${If} $0 != ""
 	${AndIf} ${FileExists} "$0\${UNINSTALLER}"
+		; an alpha.1 window has the old name, which the check above misses.
+		; its uninstaller gives up while it runs and leaves its Open with
+		; entry behind
+		${DoWhile} ${FileExists} "$0\${LEGACY_EXE}"
+			ClearErrors
+			FileOpen $1 "$0\${LEGACY_EXE}" a
+			${IfNot} ${Errors}
+				FileClose $1
+				${Break}
+			${EndIf}
+			MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "${APP} is open. Close every ${APP} window, then click Retry." /SD IDCANCEL IDRETRY +2
+			Abort
+		${Loop}
 		DetailPrint "Removing the earlier version from $0..."
 		ExecWait `"$0\${UNINSTALLER}" /S _?=$0`
 		Delete "$0\${UNINSTALLER}"

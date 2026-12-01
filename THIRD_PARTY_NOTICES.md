@@ -39,7 +39,7 @@ runtime comes straight from Microsoft under Microsoft's terms.
 ## What the portable package ships
 
 Checked against a fresh framework-dependent Release x64 package on 12
-November 2026 (60 files; the ARM64 package has the same names). Sable.exe
+November 2026 (60 files; the ARM64 package has the same names). The exe
 links the Visual C++ runtime statically and uses the Universal CRT that
 comes with Windows, so no `vcruntime140`/`msvcp140` DLLs are shipped.
 Microsoft's Windows App Runtime isn't in the package: people install it
@@ -48,12 +48,12 @@ bootstrapper below.
 
 | Files | Component | Terms in the package |
 |---|---|---|
-| `Sable.exe`, `Sable.pri`, `Sable.winmd`, `*.xbf`, `styles/`, `assets/` | Sable, with NightPDF's gradient artwork | `LICENSE` (GPL-2.0-only) |
+| `SableReader.exe`, `SableReader.pri`, `Sable.winmd`, `*.xbf`, `styles/`, `assets/` | Sable, with NightPDF's gradient artwork | `LICENSE` (GPL-2.0-only) |
 | `assets/fonts/Manrope-VF.ttf` | Manrope | `assets/fonts/OFL.txt` |
 | `pdfium.dll` | PDFium and the libraries built into it | `licenses/pdfium/*`, `licenses/pdfium-binaries/LICENSE` |
 | `Microsoft.WindowsAppRuntime.Bootstrap.dll` | Windows App SDK Foundation (bootstrapper) | `licenses/nuget/Microsoft.WindowsAppSDK.Foundation.*` |
 | `Microsoft.Web.WebView2.Core.winmd` (metadata only, no WebView2 DLLs) | WebView2 | `licenses/nuget/Microsoft.Web.WebView2.*` |
-| compiled into Sable.exe | C++/WinRT, WIL, nlohmann/json, spdlog, fmt | `licenses/nuget/Microsoft.Windows.CppWinRT.*`, `licenses/nuget/Microsoft.Windows.ImplementationLibrary.*`, `licenses/{nlohmann-json,spdlog,fmt}/copyright` |
+| compiled into SableReader.exe | C++/WinRT, WIL, nlohmann/json, spdlog, fmt | `licenses/nuget/Microsoft.Windows.CppWinRT.*`, `licenses/nuget/Microsoft.Windows.ImplementationLibrary.*`, `licenses/{nlohmann-json,spdlog,fmt}/copyright` |
 
 The six Windows App SDK `license.txt` files are the same text; they stay
 in the package because the bootstrapper and the build use those packages.

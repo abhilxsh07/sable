@@ -123,7 +123,7 @@ try {
 			exit 1
 		}
 	}
-	$exe = Join-Path $root "$Platform\Debug\Sable\Sable.exe"
+	$exe = Join-Path $root "$Platform\Debug\Sable\SableReader.exe"
 	if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) {
 		Write-Output "probes: $exe is missing (build first)"
 		exit 1

@@ -50,12 +50,12 @@ class PackageTests(unittest.TestCase):
         binary[:2] = b"MZ"
         struct.pack_into("<I", binary, 0x3C, 128)
         struct.pack_into("<4sH", binary, 128, b"PE\0\0", machine)
-        for name in ("Sable.exe", "pdfium.dll",
+        for name in ("SableReader.exe", "pdfium.dll",
                      "Microsoft.WindowsAppRuntime.Bootstrap.dll"):
             self.write(f"build/{name}", binary)
-        for name in ("Sable.pri", "App.xbf", "MainWindow.xbf", "HomePage.xbf",
-                     "ViewerPage.xbf", "assets/fonts/Manrope-VF.ttf",
-                     "assets/fonts/OFL.txt"):
+        for name in ("SableReader.pri", "App.xbf", "MainWindow.xbf",
+                     "HomePage.xbf", "ViewerPage.xbf",
+                     "assets/fonts/Manrope-VF.ttf", "assets/fonts/OFL.txt"):
             self.write(f"build/{name}")
         self.write("third_party/pdfium/x64/bin/pdfium.dll", binary)
         return directory
@@ -132,7 +132,7 @@ class PackageTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "pinned"):
                 package.runtime_files(directory, "x64")
             self.runtime()
-            (directory / "Sable.pri").unlink()
+            (directory / "SableReader.pri").unlink()
             with self.assertRaisesRegex(ValueError, "missing runtime"):
                 package.runtime_files(directory, "x64")
 

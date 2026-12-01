@@ -127,7 +127,7 @@ The Windows picker saves `palette saved.pdf` with six annotations; the
 `E2A26F1324F7F8E9F634E3257FD9C17442B12708749922E1070D4757942EF01F`
 and `second tab.pdf` stays
 `1C70A78A9825EB9D50B33C22683C1EB6E23ED7E095C93C03C0F5E937B42C511A`.
-Launching Sable.exe again starts a separate process, which keeps its own
+Launching SableReader.exe again starts a separate process, which keeps its own
 style; sharing covers the tabs and windows of one process.
 
 ## Drawing styles, native and desktop (7 November 2026)

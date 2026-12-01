@@ -4362,3 +4362,36 @@ signing runs from CI) or Certum's Open Source Code Signing certificate
 (paid, issued to me as "Open Source Developer, Abhilash Kar" after an ID
 check). Either one replaces "Unknown publisher"; SmartScreen's warning only
 goes once the signed builds have built up download reputation. My call.
+
+## SableReader.exe (2026-12-01)
+
+The exe is now SableReader.exe, and its .pri is SableReader.pri. The
+window title, Start menu entry, Open with name, Sable.PDF ProgID,
+%APPDATA%\Sable, logs, CLI options and the Sable namespace and .winmd
+all stay as they were.
+
+Opening a PDF from Explorer sat on a blank window for seconds. Stack
+samples put the UI thread in setupTitleBar, waiting in D3D11CreateDevice
+behind WinUI's own render device, which was being created inside
+NVIDIA's driver. On this laptop (Intel UHD plus an RTX 4050) the same
+small test exe lands on the Intel GPU in about 40 ms under any name I
+tried, but named Sable.exe it lands on the RTX 4050 and takes 0.8 s warm
+and 4.8 s when the card has been asleep. NVIDIA's profile database has
+an entry for sable.exe (there's a game of that name), and Windows' game
+list tags the exe with an Xbox title as well. With nothing set for the
+app in Windows' graphics settings, that profile decides, so every launch
+paid for waking the discrete GPU. The installed alpha.1 copied under
+both names, after 30 s idle: Sable.exe answered after 4.9-5.6 s,
+SableReader.exe after 0.3-0.8 s.
+
+Reordering maximize, the title bar setup and the first PDF open doesn't
+fix it: the first frame needs WinUI's device on whichever GPU the driver
+picked, so the most that could do is overlap a few hundred ms of PDF
+work. Picking the GPU in code (NvOptimusEnablement, or choosing the
+adapter myself) is out too: Windows' per-app graphics setting keeps the
+final say, and it still works for SableReader.exe.
+
+Setup over alpha.1 waits for an open Sable.exe as well before running the
+old uninstaller, so the old Open with entry and App Paths key go with it.
+A per-app graphics setting someone made for the old path no longer
+applies.

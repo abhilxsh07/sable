@@ -16,7 +16,7 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
-# Launch the built Sable.exe, passing CLI arguments through.
+# Launch the built SableReader.exe, passing CLI arguments through.
 [CmdletBinding(PositionalBinding = $false)]
 param(
 	[ValidateSet("Debug", "Release")][string]$Config = "Debug",
@@ -24,11 +24,11 @@ param(
 	[Parameter(ValueFromRemainingArguments = $true)][string[]]$AppArgs
 )
 $root = Split-Path -Parent $PSScriptRoot
-$exe = Get-ChildItem -Path $root -Recurse -Filter "Sable.exe" -ErrorAction SilentlyContinue |
+$exe = Get-ChildItem -Path $root -Recurse -Filter "SableReader.exe" -ErrorAction SilentlyContinue |
 	Where-Object { $_.FullName -match "\\$Platform\\$Config\\" } |
 	Sort-Object LastWriteTime -Descending | Select-Object -First 1
 if (-not $exe) {
-	Write-Output "run: Sable.exe not built for $Config|$Platform (run scripts/build.ps1)"
+	Write-Output "run: SableReader.exe not built for $Config|$Platform (run scripts/build.ps1)"
 	exit 1
 }
 if ($AppArgs) {

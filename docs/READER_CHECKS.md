@@ -9,13 +9,13 @@ real players and display changes still need the checks below.
 Start the normal Release build from the repository root:
 
 ```powershell
-& .\x64\Release\Sable\Sable.exe .\tests\fixtures\text.pdf
+& .\x64\Release\Sable\SableReader.exe .\tests\fixtures\text.pdf
 ```
 
 ## First checks on the new build
 
-1. Extract the whole Sable-x64-qa.zip into a new folder. Open Sable.exe from
-   that folder so an older running copy cannot be mistaken for this build.
+1. Extract the whole Sable-x64-qa.zip into a new folder. Open SableReader.exe
+   from that folder so an older running copy cannot be mistaken for this build.
 2. Open the same book that showed the problem and go to its final page.
    Pinch in, pinch out, then immediately scroll. Repeat ten times, including
    sideways and diagonal scrolling. Check that the page stays nearby, words

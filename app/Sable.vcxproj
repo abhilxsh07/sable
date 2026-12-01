@@ -35,8 +35,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 		<ProjectGuid>{3F6B2C4E-8D1A-4B7E-9C52-6A1D0E7F4B93}</ProjectGuid>
 		<ProjectName>Sable</ProjectName>
 		<RootNamespace>Sable</RootNamespace>
-		<!-- TargetName has to match RootNamespace so the .exe/.pri line up with the .winmd -->
-		<TargetName>$(RootNamespace)</TargetName>
+		<!-- NVIDIA's driver profiles a game that ships as sable.exe and puts it
+			on the discrete GPU; waking that card held our first frame back by
+			seconds. So the exe and .pri get their own name, while the
+			namespace and .winmd stay Sable (DECISIONS, 1 December). -->
+		<TargetName>SableReader</TargetName>
 		<DefaultLanguage>en-US</DefaultLanguage>
 		<MinimumVisualStudioVersion>16.0</MinimumVisualStudioVersion>
 		<AppContainerApplication>false</AppContainerApplication>

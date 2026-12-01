@@ -87,14 +87,14 @@ def runtime_files(directory, platform):
             raise ValueError(f"self-contained runtime file: {name} "
                              "(build into a fresh folder)")
         files[name] = path
-    required = ["Sable.exe", "Sable.pri", "pdfium.dll",
+    required = ["SableReader.exe", "SableReader.pri", "pdfium.dll",
                 "Microsoft.WindowsAppRuntime.Bootstrap.dll",
                 "App.xbf", "MainWindow.xbf", "HomePage.xbf", "ViewerPage.xbf",
                 "assets/fonts/Manrope-VF.ttf", "assets/fonts/OFL.txt"]
     for name in required:
         if name not in files:
             raise ValueError(f"missing runtime file: {name}")
-    for name in ("Sable.exe", "pdfium.dll",
+    for name in ("SableReader.exe", "pdfium.dll",
                  "Microsoft.WindowsAppRuntime.Bootstrap.dll"):
         try:
             with files[name].open("rb") as stream:
@@ -318,8 +318,8 @@ def main():
                 "windowsAppRuntime": f"{runtime_version()} or newer, "
                                      "installed separately"}
     readme = (f"Sable {version} ({args.platform})\n\n"
-              "Extract the entire folder before running Sable.exe. Keep the\n"
-              "DLLs, assets, styles and locale files beside the app.\n"
+              "Extract the entire folder before running SableReader.exe. Keep\n"
+              "the DLLs, assets, styles and locale files beside the app.\n"
               f"Sable needs Microsoft's Windows App Runtime {runtime_version()}\n"
               f"or newer for {args.platform}. If it's missing, Sable offers\n"
               "Microsoft's download page.\n"

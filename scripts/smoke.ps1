@@ -25,9 +25,9 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $directoryPath = [IO.Path]::GetFullPath($Directory)
 $workPath = [IO.Path]::GetFullPath($WorkDirectory)
-$exe = Join-Path $directoryPath 'Sable.exe'
+$exe = Join-Path $directoryPath 'SableReader.exe'
 if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) {
-	throw 'smoke: extracted Sable.exe is missing'
+	throw 'smoke: extracted SableReader.exe is missing'
 }
 New-Item -ItemType Directory -Path $workPath -Force | Out-Null
 $variables = @('DEBUG', 'SableTabsTest',
