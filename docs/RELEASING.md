@@ -11,7 +11,7 @@ Review and commit all intended changes before making a release tag. A tag
 only contains committed source. Keep the existing push queue for branch
 commits; no script here commits, pushes, changes remotes or rewrites tags.
 
-VERSION currently says v1.0.0-alpha.1. vcpkg.json must have the same version
+VERSION currently says v1.0.0-alpha.2. vcpkg.json must have the same version
 without the leading v, and docs/releases/<version>.md must exist. If the
 version has already been used, choose the next version and update those
 three files before building. Never move an existing public tag.
@@ -51,7 +51,7 @@ Then build the installer from a package ZIP. It needs NSIS 3 (`winget
 install NSIS.NSIS`):
 
 ```powershell
-python scripts/installer.py dist/Sable-v1.0.0-alpha.1-local-x64.zip
+python scripts/installer.py dist/Sable-v1.0.0-alpha.2-local-x64.zip
 python -m unittest discover -s scripts -p test_installer.py
 ```
 
@@ -76,7 +76,7 @@ candidate. It does not remove old build outputs or archives.
 The following checks work for either local or tagged packages:
 
 ```powershell
-python scripts/package.py --verify dist/Sable-v1.0.0-alpha.1-local-x64.zip
+python scripts/package.py --verify dist/Sable-v1.0.0-alpha.2-local-x64.zip
 python scripts/package.py --checksums dist
 Get-FileHash dist/*.zip -Algorithm SHA256
 ```
@@ -196,7 +196,7 @@ Create an annotated tag at that exact commit on your machine, after checking
 that it does not already exist locally or on GitHub:
 
 ```powershell
-git tag -a v1.0.0-alpha.1 -m "Sable v1.0.0-alpha.1"
+git tag -a v1.0.0-alpha.2 -m "Sable v1.0.0-alpha.2"
 ```
 
 The tag must then reach GitHub through your approved queue/tag-push process.
