@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/abhilxsh07/sable/releases/tag/v1.0.0-alpha.1"><img alt="Release" src="https://img.shields.io/github/v/release/abhilxsh07/sable?include_prereleases&label=release"></a>
+  <a href="https://github.com/abhilxsh07/sable/releases/tag/v1.0.0-alpha.2"><img alt="Release" src="https://img.shields.io/github/v/release/abhilxsh07/sable?include_prereleases&label=release"></a>
 	<a href="https://github.com/abhilxsh07/sable/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/abhilxsh07/sable/total?label=downloads"></a>
   <a href="https://github.com/abhilxsh07/sable/actions/workflows/pull.yaml"><img alt="Build" src="https://github.com/abhilxsh07/sable/actions/workflows/pull.yaml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="License: GPL-2.0-only" src="https://img.shields.io/badge/license-GPL--2.0--only-blue"></a>
@@ -40,7 +40,7 @@ It's about a 5 MB download, runs entirely on your machine, and has no accounts
 and no cloud. The only network request it makes is an update check against
 GitHub, which you can turn off in Settings.
 
-> **Status: alpha.** `v1.0.0-alpha.1` is a preview for testing. The installers
+> **Status: alpha.** `v1.0.0-alpha.2` is a preview for testing. The installers
 > are unsigned, so Windows SmartScreen may warn you. See [Status](#status) for
 > what has and hasn't been checked yet.
 
@@ -112,19 +112,19 @@ The complete list, with what is done and what is left, is in the
 ## Download
 
 Get the files from the
-[v1.0.0-alpha.1 release page](https://github.com/abhilxsh07/sable/releases/tag/v1.0.0-alpha.1).
+[v1.0.0-alpha.2 release page](https://github.com/abhilxsh07/sable/releases/tag/v1.0.0-alpha.2).
 
 | | Installer (recommended) | Portable ZIP |
 |---|---|---|
-| Intel / AMD (x64) | [Sable-v1.0.0-alpha.1-x64-setup.exe](https://github.com/abhilxsh07/sable/releases/download/v1.0.0-alpha.1/Sable-v1.0.0-alpha.1-x64-setup.exe) | [x64.zip](https://github.com/abhilxsh07/sable/releases/download/v1.0.0-alpha.1/Sable-v1.0.0-alpha.1-x64.zip) |
-| Windows on ARM (ARM64) | [Sable-v1.0.0-alpha.1-ARM64-setup.exe](https://github.com/abhilxsh07/sable/releases/download/v1.0.0-alpha.1/Sable-v1.0.0-alpha.1-ARM64-setup.exe) | [ARM64.zip](https://github.com/abhilxsh07/sable/releases/download/v1.0.0-alpha.1/Sable-v1.0.0-alpha.1-ARM64.zip) |
+| Intel / AMD (x64) | [Sable-v1.0.0-alpha.2-x64-setup.exe](https://github.com/abhilxsh07/sable/releases/download/v1.0.0-alpha.2/Sable-v1.0.0-alpha.2-x64-setup.exe) | [x64.zip](https://github.com/abhilxsh07/sable/releases/download/v1.0.0-alpha.2/Sable-v1.0.0-alpha.2-x64.zip) |
+| Windows on ARM (ARM64) | [Sable-v1.0.0-alpha.2-ARM64-setup.exe](https://github.com/abhilxsh07/sable/releases/download/v1.0.0-alpha.2/Sable-v1.0.0-alpha.2-ARM64-setup.exe) | [ARM64.zip](https://github.com/abhilxsh07/sable/releases/download/v1.0.0-alpha.2/Sable-v1.0.0-alpha.2-ARM64.zip) |
 
 - **Installer.** Installs for your user account without asking for an
   administrator. You pick the folder and shortcuts, and at the end you can open
   Settings > Default apps to make Sable your PDF app (Windows only lets you set
   that one yourself).
-- **ZIP.** Extract the whole folder and run `Sable.exe`. It doesn't register
-  itself for PDFs.
+- **ZIP.** Extract the whole folder and run `SableReader.exe`. It doesn't
+  register itself for PDFs.
 - **Runtime.** Sable needs Microsoft's Windows App Runtime 2.5 or newer. The
   installer checks for it and installs it if it's missing. The ZIP tells you at
   startup and links to Microsoft's download.
