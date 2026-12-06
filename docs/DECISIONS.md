@@ -4420,3 +4420,11 @@ Original has no chip, so a window in it shows none selected. Custom now
 starts from the sliders saved in Settings instead of always from
 "original". They stay at 0 until someone moves them, so the Custom chip
 works as before for anyone who never touches them.
+
+The card sits under Appearance: a list of the five, a small swatch of
+paper and text through the filter, and Custom's six sliders while Custom
+is picked, with the filter panel's ranges and labels. A pick in the list
+is saved at once. A slider reaches the window behind Settings straight
+away, but the file waits for a 400 ms pause or for Settings to close. If
+the save fails, the last saved mode comes back in the list and in the
+windows, and Settings shows its usual error.

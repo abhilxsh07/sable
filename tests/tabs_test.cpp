@@ -890,6 +890,57 @@ void TabsTest::tick() {
 			check(helpers::loadSettings(
 			          settingsPath, helpers::versionString()) == uiStore->get(),
 			      "general values were not persisted");
+			// the reading mode: a pick is saved at once and this window
+			// follows it, Custom's sliders wait for a pause first
+			const auto startFile = ::SettingsWindow::s_startPresetFile;
+			check(settings->m_startMode.SelectedIndex() == 0 &&
+			          settings->m_customPanel.Visibility() ==
+			              Visibility::Collapsed,
+			      "reading mode didn't open on Default");
+			settings->m_startMode.SelectedIndex(1);
+			const helpers::SliderValues sepia{0, 0, 25, 100, 0, -30};
+			const auto paper = helpers::applyFilter(sepia, {255, 255, 255});
+			check(!settings->m_error.IsOpen() &&
+			          helpers::loadStartPreset(startFile).preset == "sepia" &&
+			          self->m_preset == "sepia" && self->m_values == sepia &&
+			          settings->m_startPreview.Background()
+			                  .as<Media::SolidColorBrush>()
+			                  .Color() ==
+			              Windows::UI::Color{255, paper.r, paper.g, paper.b},
+			      "Sepia reading mode");
+			settings->m_startMode.SelectedIndex(4);
+			check(settings->m_customPanel.Visibility() == Visibility::Visible &&
+			          self->m_preset == "custom" &&
+			          self->m_values == helpers::SliderValues{0, 0, 0, 0, 0, 0},
+			      "Custom reading mode");
+			settings->m_customSliders[0].Value(35);
+			check(self->m_values.brightness == 35 &&
+			          settings->m_startSave.IsRunning() &&
+			          helpers::loadStartPreset(startFile).custom.brightness ==
+			              0,
+			      "Custom slider saved mid-drag");
+			// what the timer does after the pause
+			settings->saveStartPreset();
+			check(!settings->m_startSave.IsRunning() &&
+			          helpers::loadStartPreset(startFile).custom.brightness ==
+			              35,
+			      "Custom slider wasn't saved");
+			// a save that fails puts the last saved mode back everywhere
+			::SettingsWindow::s_startPresetFile =
+			    settingsPath / "start-preset.json";
+			settings->m_startMode.SelectedIndex(2);
+			check(settings->m_error.IsOpen() &&
+			          settings->m_startMode.SelectedIndex() == 4 &&
+			          self->m_preset == "custom" &&
+			          self->m_values.brightness == 35,
+			      "failed reading mode save");
+			::SettingsWindow::s_startPresetFile = startFile;
+			settings->m_startMode.SelectedIndex(0);
+			check(!settings->m_error.IsOpen() &&
+			          helpers::loadStartPreset(startFile).preset == "default" &&
+			          self->m_preset == "default" &&
+			          self->m_values == helpers::SliderValues{},
+			      "back to the Default reading mode");
 			// an Obsidian start goes back to Dark first, so the round trip
 			// below begins where a Dark start does.
 			if (appearance::obsidian()) {
@@ -990,8 +1041,9 @@ void TabsTest::tick() {
 			    L"order, drag lifecycle, width cap, splash drop, startup "
 			    L"size, independent windows, general/keybind settings");
 			if (settingsOnly) {
-				status.Text(L"PASS: settings owner, General, keybind "
-				            L"capture, persistence, clear and failed saves");
+				status.Text(L"PASS: settings owner, General, reading mode, "
+				            L"keybind capture, persistence, clear and failed "
+				            L"saves");
 			} else if (windowsOnly) {
 				status.Text(
 				    L"PASS: startup size, independent windows, pending "

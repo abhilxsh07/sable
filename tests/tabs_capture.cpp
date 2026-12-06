@@ -63,7 +63,16 @@ void TabsTest::settingsCaptureTick(MainWindow& owner) {
 		settings->select("general");
 		break;
 	case 3:
-		capture(L"general.png");
+		if (!settingsCaptureCustom) {
+			capture(L"general.png");
+			// the reading mode on Custom shows its sliders
+			settings->m_startMode.SelectedIndex(4);
+			settingsCaptureCustom = true;
+			ticks = 0;
+			return;
+		}
+		capture(L"general-custom.png");
+		settings->m_startMode.SelectedIndex(0);
 		settings->select("keybinds");
 		break;
 	case 4:
@@ -143,6 +152,8 @@ void TabsTest::settingsCaptureTick(MainWindow& owner) {
 		check(uiStore->get() == *settingsCaptureSnapshot &&
 		          settings->m_overlay.Visibility() == Visibility::Collapsed,
 		      "settings capture changed stored values or left a dialog");
+		// the probe after this expects Settings on General, as it opens
+		settings->select("general");
 		settingsCapturePhase = -1;
 		ticks = 0;
 		return;

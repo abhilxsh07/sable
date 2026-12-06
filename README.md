@@ -55,6 +55,9 @@ printouts keep their real colours.
   <img src="docs/screenshots/presets.gif" alt="The Default, Sepia and Redeye presets applied to the same page" width="800">
 </p>
 
+In Settings, **Reading mode** picks the filter new windows open with:
+Default, Sepia, Redeye, Original (no filter) or your own Custom sliders.
+
 Settings also offers **Obsidian (AMOLED)**, which makes every app surface pure
 black. It is separate from the PDF's night filter.
 

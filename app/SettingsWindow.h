@@ -24,6 +24,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "Appearance.h"
 #include <array>
 #include <filesystem>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -47,6 +48,9 @@ struct SettingsWindow : std::enable_shared_from_this<SettingsWindow> {
 	// Settings keeps it current after that, the way config.json gets one
 	// store per app.
 	static inline std::optional<helpers::StartPreset> s_startPreset;
+	// the window Settings was opened from keeps up with the reading mode
+	// while it's changed in here
+	std::function<void()> m_startPresetChanged;
 
   private:
 #ifdef SABLE_SURFACE_TEST
@@ -93,5 +97,22 @@ struct SettingsWindow : std::enable_shared_from_this<SettingsWindow> {
 	std::array<winrt::Microsoft::UI::Xaml::Controls::CheckBox, 2> m_checks;
 	winrt::Microsoft::UI::Xaml::Controls::CheckBox m_updateCheck;
 	void saveUpdateCheck();
+	winrt::Microsoft::UI::Xaml::Controls::StackPanel buildStartPreset();
+	void showStartPreset();
+	void pickStartPreset();
+	void moveCustomSlider(std::size_t index, double value);
+	void paintStartPreview();
+	void saveStartPreset();
+	winrt::Microsoft::UI::Xaml::Controls::ComboBox m_startMode;
+	winrt::Microsoft::UI::Xaml::Controls::Border m_startPreview;
+	winrt::Microsoft::UI::Xaml::Controls::TextBlock m_startSample;
+	winrt::Microsoft::UI::Xaml::Controls::StackPanel m_customPanel;
+	std::vector<winrt::Microsoft::UI::Xaml::Controls::Slider> m_customSliders;
+	std::vector<winrt::Microsoft::UI::Xaml::Controls::TextBlock> m_customLabels;
+	winrt::Microsoft::UI::Dispatching::DispatcherQueueTimer m_startSave{
+	    nullptr};
+	// what start-preset.json last had, put back after a failed save
+	helpers::StartPreset m_savedStart;
+	bool m_restoringStart = false;
 	std::vector<winrt::Microsoft::UI::Xaml::Controls::Button> m_sections;
 };

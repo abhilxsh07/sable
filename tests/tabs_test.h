@@ -124,6 +124,8 @@ struct TabsTest {
 	bool settingsOnly = false;
 	bool windowsOnly = false;
 	int settingsCapturePhase = -1;
+	// General is captured twice, the second time with Custom's sliders
+	bool settingsCaptureCustom = false;
 	std::filesystem::path settingsCaptureDirectory;
 	SIZE settingsCaptureSize{};
 	std::optional<helpers::NightPDFSettings> settingsCaptureSnapshot;
