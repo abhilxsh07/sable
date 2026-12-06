@@ -184,6 +184,19 @@ MainWindow::MainWindow(helpers::NightPDFSettings settings)
 	::SettingsWindow::s_updateCheckFile =
 	    config.empty() ? std::filesystem::path{}
 	                   : config.parent_path() / L"update-check.json";
+	// and the reading mode new windows open in. Read once per app, like
+	// config.json; Settings keeps the copy up to date after that.
+	auto& start = ::SettingsWindow::s_startPreset;
+	if (!start) {
+		if (::SettingsWindow::s_startPresetFile.empty() && !config.empty()) {
+			::SettingsWindow::s_startPresetFile =
+			    config.parent_path() / L"start-preset.json";
+		}
+		start = helpers::loadStartPreset(::SettingsWindow::s_startPresetFile);
+	}
+	m_start = *start;
+	m_preset = m_start.preset;
+	m_values = helpers::startValues(m_start);
 	setupWindow();
 }
 
@@ -195,6 +208,8 @@ void MainWindow::InitializeComponent() {
 	setupTitleBar();
 	setupSliders();
 	paintPresetChips();
+	// Home starts on Default by itself, the window might not
+	get_self<HomePage>(Home())->ShowPreset(m_preset, m_values);
 	setupPresentation();
 	setupTabKeys();
 	setupOpen();
@@ -215,6 +230,9 @@ void MainWindow::InitializeComponent() {
 			}
 			return;
 		}
+		// Settings may have changed the reading mode while this window
+		// was behind another one
+		self->followStartPreset();
 		// the focus is put back after this, so look once it has been
 		self->DispatcherQueue().TryEnqueue([weak] {
 			if (const auto window = weak.get()) {
@@ -1787,8 +1805,38 @@ void MainWindow::setPreset(const std::string& preset) {
 		return;
 	}
 	m_preset = preset;
-	helpers::handlePresetChange(preset == "custom" ? "original" : preset,
-	                            m_values);
+	// Custom starts from the sliders saved in Settings. They stay at
+	// NightPDF's "original" until someone moves them.
+	if (preset == "custom") {
+		m_values =
+		    ::SettingsWindow::s_startPreset.value_or(helpers::StartPreset{})
+		        .custom;
+	} else {
+		helpers::handlePresetChange(preset, m_values);
+	}
+	refreshSliders();
+	updateFilter();
+	paintPresetChips();
+}
+
+// A reading mode picked in Settings wins over a chip picked here earlier,
+// since it's the newer choice. The window Settings was opened from gets
+// here as the setting changes, the others when they're activated again.
+void MainWindow::followStartPreset() {
+	if (!::SettingsWindow::s_startPreset) {
+		return;
+	}
+	const auto start = *::SettingsWindow::s_startPreset;
+	// Custom's sliders only count while Custom is the mode
+	const bool changed =
+	    start.preset != m_start.preset ||
+	    (start.preset == "custom" && start.custom != m_start.custom);
+	m_start = start;
+	if (!changed || m_closing) {
+		return;
+	}
+	m_preset = start.preset;
+	m_values = helpers::startValues(start);
 	refreshSliders();
 	updateFilter();
 	paintPresetChips();

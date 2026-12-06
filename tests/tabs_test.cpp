@@ -1039,7 +1039,15 @@ Window tabsTest(pdf::Engine& engine, Sable::implementation::App& app) {
 	auto startup = helpers::nightpdf_default_settings(helpers::versionString());
 	startup.general.Theme = blackStartup ? "obsidian" : "dark";
 	// Native probes use isolated defaults, regardless of the owner's saved
-	// theme.
+	// theme. The same goes for the reading mode, so start-preset.json moves
+	// to a scratch file before the first window reads it.
+	const auto startPreset = std::filesystem::temp_directory_path() /
+	                         ("sable_start_preset_" +
+	                          std::to_string(GetCurrentProcessId()) + ".json");
+	std::error_code ignored;
+	std::filesystem::remove(startPreset, ignored);
+	::SettingsWindow::s_startPresetFile = startPreset;
+	::SettingsWindow::s_startPreset.reset();
 	auto window = make_self<Sable::implementation::MainWindow>(startup);
 	if (blackStartup &&
 	    (!appearance::obsidian() ||
@@ -1049,6 +1057,7 @@ Window tabsTest(pdf::Engine& engine, Sable::implementation::App& app) {
 	}
 	auto state =
 	    std::make_shared<Sable::implementation::TabsTest>(*window, engine, app);
+	state->startPresetPath = startPreset;
 	// the isolated store has to agree with the theme the window started in.
 	if (blackStartup) {
 		state->uiStore->setTheme("obsidian");

@@ -25,6 +25,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "ViewerPage.xaml.h"
 #include "helpers/keybinds.h"
 #include "helpers/settings.h"
+#include "helpers/start_preset.h"
 
 #include <filesystem>
 #include <atomic>
@@ -247,11 +248,14 @@ struct MainWindow : MainWindowT<MainWindow> {
 	void refreshSliders();
 	void paintPresetChips();
 	void setPreset(const std::string& preset);
+	void followStartPreset();
 	void updateFilter();
 	void toggleConfigurator();
 	void alignConfigurator();
 	helpers::SliderValues m_values;
 	std::string m_preset = "default";
+	// the reading mode from Settings this window last took
+	helpers::StartPreset m_start;
 	bool m_settingSliders = false;
 	bool m_compactTitle = false;
 	winrt::Microsoft::UI::Xaml::Controls::IconSource m_titleIcon{nullptr};

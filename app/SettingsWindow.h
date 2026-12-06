@@ -20,10 +20,12 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #pragma once
 
 #include "helpers/settings.h"
+#include "helpers/start_preset.h"
 #include "Appearance.h"
 #include <array>
 #include <filesystem>
 #include <memory>
+#include <optional>
 #include <vector>
 #include <winrt/Microsoft.UI.Xaml.Controls.h>
 
@@ -38,6 +40,13 @@ struct SettingsWindow : std::enable_shared_from_this<SettingsWindow> {
 	winrt::Microsoft::UI::Xaml::Window window{nullptr};
 	// update-check.json; MainWindow sets it next to config.json
 	static inline std::filesystem::path s_updateCheckFile;
+	// start-preset.json, beside it. MainWindow only fills it in when it's
+	// empty, so a probe can point it at a scratch file first.
+	static inline std::filesystem::path s_startPresetFile;
+	// the reading mode new windows open in. The first window reads it and
+	// Settings keeps it current after that, the way config.json gets one
+	// store per app.
+	static inline std::optional<helpers::StartPreset> s_startPreset;
 
   private:
 #ifdef SABLE_SURFACE_TEST

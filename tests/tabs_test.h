@@ -301,6 +301,8 @@ struct TabsTest {
 	com_ptr<MainWindow> peerWindow;
 	std::filesystem::path settingsPath;
 	std::unique_ptr<helpers::SettingsStore> uiStore;
+	// the scratch start-preset.json tabsTest points Settings at
+	std::filesystem::path startPresetPath;
 	double peerZoom = 0;
 
 	static Windows::Foundation::IAsyncOperation<DropView> makeDropData() {
@@ -333,6 +335,9 @@ struct TabsTest {
 	~TabsTest() {
 		std::error_code ignored;
 		std::filesystem::remove(settingsPath, ignored);
+		if (!startPresetPath.empty()) {
+			std::filesystem::remove(startPresetPath, ignored);
+		}
 		if (!attachmentTarget.empty()) {
 			std::filesystem::remove(attachmentTarget, ignored);
 		}
