@@ -306,7 +306,8 @@ part of the planned visual signature tool.
 These ideas remain separate decisions unless already recorded as approved.
 An unchecked idea is not a commitment to change NightPDF behavior.
 
-- [ ] Persist the last preset and custom sliders across launches (I01).
+- [x] Start in a reading mode picked in Settings, with saved Custom
+  sliders (I01, as a picked mode; the last one used isn't remembered).
 - [x] Apply keybinding edits to existing readers without restart (I02).
 - [ ] Detect conflicting/duplicate shortcuts in Settings (I03).
 - [ ] Route new Explorer opens to the last active instance (I04).

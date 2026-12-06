@@ -1541,6 +1541,12 @@ void MainWindow::onOpenSettings(const Windows::Foundation::IInspectable&,
 				self->m_settingsWindow.reset();
 			}
 		});
+		// this window keeps up with the reading mode as it's changed there
+		m_settingsWindow->m_startPresetChanged = [weak = get_weak()] {
+			if (const auto self = weak.get()) {
+				self->followStartPreset();
+			}
+		};
 	} catch (...) {
 		OutputDebugStringW(to_message().c_str());
 		PickerError().Title(L"Couldn't open settings");

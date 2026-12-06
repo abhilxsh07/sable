@@ -22,6 +22,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "helpers/update_check.h"
 #include "helpers/version.h"
 #include <winrt/Microsoft.UI.Xaml.Automation.h>
+#include <winrt/Microsoft.UI.Xaml.Automation.Peers.h>
 #include <winrt/Microsoft.UI.Xaml.Input.h>
 #include <winrt/Windows.UI.Text.h>
 
@@ -71,6 +72,88 @@ Grid bindingColumns() {
 	return row;
 }
 } // namespace
+
+// The preset new windows open in, with Custom's sliders under it. It's
+// kept in start-preset.json, so config.json keeps NightPDF's keys.
+StackPanel SettingsWindow::buildStartPreset() {
+	const auto weak = weak_from_this();
+	m_savedStart = s_startPreset.value_or(helpers::StartPreset{});
+	StackPanel panel;
+	panel.Spacing(8);
+	auto title = label(L"Reading mode", 14);
+	title.FontWeight(Windows::UI::Text::FontWeights::SemiBold());
+	panel.Children().Append(title);
+	panel.Children().Append(label(
+	    L"Open PDFs with this filter. Changing it switches open windows too.",
+	    12, 0xa7a7ae));
+	Grid row;
+	row.ColumnSpacing(12);
+	row.Margin({0, 6, 0, 0});
+	row.ColumnDefinitions().Append(ColumnDefinition());
+	ColumnDefinition sample;
+	sample.Width({1, GridUnitType::Auto});
+	row.ColumnDefinitions().Append(sample);
+	// same order as helpers::START_PRESETS
+	for (const wchar_t* name : {L"Default (dark)", L"Sepia", L"Redeye",
+	                            L"Original (no filter)", L"Custom"}) {
+		m_startMode.Items().Append(box_value(name));
+	}
+	m_startMode.HorizontalAlignment(HorizontalAlignment::Stretch);
+	m_startMode.VerticalAlignment(VerticalAlignment::Center);
+	Automation::AutomationProperties::SetName(m_startMode, L"Reading mode");
+	m_startMode.SelectionChanged([weak](auto&&, auto&&) {
+		if (auto self = weak.lock()) {
+			self->pickStartPreset();
+		}
+	});
+	row.Children().Append(m_startMode);
+	// a scrap of page through the filter, like the sample on Home
+	m_startPreview.Width(56);
+	m_startPreview.Height(34);
+	m_startPreview.CornerRadius({4, 4, 4, 4});
+	m_startPreview.BorderThickness({1, 1, 1, 1});
+	m_startPreview.BorderBrush(appearance::text(0x343437));
+	m_startSample.Text(L"Aa");
+	m_startSample.FontSize(16);
+	m_startSample.HorizontalAlignment(HorizontalAlignment::Center);
+	m_startSample.VerticalAlignment(VerticalAlignment::Center);
+	m_startPreview.Child(m_startSample);
+	Automation::AutomationProperties::SetAccessibilityView(
+	    m_startPreview, Automation::Peers::AccessibilityView::Raw);
+	Grid::SetColumn(m_startPreview, 1);
+	row.Children().Append(m_startPreview);
+	panel.Children().Append(row);
+	// Custom's six, with the filter panel's ranges and labels
+	m_customPanel.Spacing(2);
+	m_customPanel.Margin({0, 8, 0, 0});
+	for (std::size_t i = 0; i < helpers::SLIDERS.size(); ++i) {
+		const auto& spec = helpers::SLIDERS[i];
+		auto text = label({}, 12, 0xa7a7ae);
+		Slider slider;
+		slider.Minimum(spec.min);
+		slider.Maximum(spec.max);
+		slider.StepFrequency(spec.step);
+		slider.SmallChange(spec.step);
+		// the label above already shows the value with its unit
+		slider.IsThumbToolTipEnabled(false);
+		Automation::AutomationProperties::SetName(slider,
+		                                          to_hstring(spec.label));
+		slider.ValueChanged(
+		    [weak, i](auto&&,
+		              const Primitives::RangeBaseValueChangedEventArgs& args) {
+			    if (auto self = weak.lock()) {
+				    self->moveCustomSlider(i, args.NewValue());
+			    }
+		    });
+		m_customLabels.push_back(text);
+		m_customSliders.push_back(slider);
+		m_customPanel.Children().Append(text);
+		m_customPanel.Children().Append(slider);
+	}
+	panel.Children().Append(m_customPanel);
+	showStartPreset();
+	return panel;
+}
 
 Grid SettingsWindow::buildLayout() {
 	const auto weak = weak_from_this();
@@ -249,6 +332,8 @@ Grid SettingsWindow::buildLayout() {
 	});
 	themeCard.Children().Append(m_theme);
 	m_general.Children().InsertAt(0, card(themeCard));
+	// the reading mode goes under the app's own theme
+	m_general.Children().InsertAt(1, card(buildStartPreset()));
 	details.Children().Append(m_general);
 
 	m_about.Spacing(24);

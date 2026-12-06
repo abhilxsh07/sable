@@ -19,6 +19,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 */
 #include "pch.h"
 #include "SettingsWindow.h"
+#include "helpers/filter.h"
 #include "helpers/update_check.h"
 #include "helpers/version.h"
 
@@ -153,6 +154,10 @@ void SettingsWindow::initialize(const Window& owner,
 	window.Closed([weak, ownerHwnd, ownerEnabled](auto&&, auto&&) {
 		if (auto self = weak.lock()) {
 			self->m_themeChanged.reset();
+			// a slider moved just before closing still gets saved
+			if (self->m_startSave && self->m_startSave.IsRunning()) {
+				self->saveStartPreset();
+			}
 		}
 		if (ownerEnabled && IsWindow(ownerHwnd)) {
 			EnableWindow(ownerHwnd, TRUE);
@@ -320,6 +325,119 @@ void SettingsWindow::saveUpdateCheck() {
 	m_error.Severity(InfoBarSeverity::Error);
 	m_error.Title(L"Couldn't save settings");
 	m_error.Message(L"The setting was restored. Check that the settings "
+	                L"folder is writable and try again.");
+	m_error.IsOpen(true);
+}
+
+// the saved reading mode on the controls: the list, Custom's sliders and
+// the preview
+void SettingsWindow::showStartPreset() {
+	const auto start = s_startPreset.value_or(helpers::StartPreset{});
+	const double values[] = {
+	    start.custom.brightness, start.custom.grayness,
+	    start.custom.inversion,  start.custom.sepia,
+	    start.custom.hue,        start.custom.extraBrightness};
+	m_restoringStart = true;
+	for (std::size_t i = 0; i < std::size(helpers::START_PRESETS); ++i) {
+		if (helpers::START_PRESETS[i] == start.preset) {
+			m_startMode.SelectedIndex(static_cast<int32_t>(i));
+		}
+	}
+	for (std::size_t i = 0; i < m_customSliders.size(); ++i) {
+		m_customSliders[i].Value(values[i]);
+		m_customLabels[i].Text(
+		    to_hstring(std::string(helpers::SLIDERS[i].label) + " " +
+		               helpers::sliderTooltip(helpers::SLIDERS[i], values[i])));
+	}
+	m_restoringStart = false;
+	m_customPanel.Visibility(start.preset == "custom" ? Visibility::Visible
+	                                                  : Visibility::Collapsed);
+	paintStartPreview();
+}
+
+// paper and text through the filter the reading mode stands for
+void SettingsWindow::paintStartPreview() {
+	const auto values =
+	    helpers::startValues(s_startPreset.value_or(helpers::StartPreset{}));
+	const auto paper = helpers::applyFilter(values, {255, 255, 255});
+	const auto ink = helpers::applyFilter(values, {32, 32, 32});
+	m_startPreview.Background(Media::SolidColorBrush(
+	    Windows::UI::Color{255, paper.r, paper.g, paper.b}));
+	m_startSample.Foreground(
+	    Media::SolidColorBrush(Windows::UI::Color{255, ink.r, ink.g, ink.b}));
+}
+
+// a pick in the list is saved straight away
+void SettingsWindow::pickStartPreset() {
+	const auto index = m_startMode.SelectedIndex();
+	if (m_restoringStart || index < 0 ||
+	    static_cast<std::size_t>(index) >= std::size(helpers::START_PRESETS)) {
+		return;
+	}
+	auto start = s_startPreset.value_or(helpers::StartPreset{});
+	start.preset = std::string(helpers::START_PRESETS[index]);
+	s_startPreset = start;
+	m_customPanel.Visibility(start.preset == "custom" ? Visibility::Visible
+	                                                  : Visibility::Collapsed);
+	paintStartPreview();
+	saveStartPreset();
+}
+
+// the window behind follows a drag as it happens, but the file waits for
+// a pause, a drag moves the value many times a second
+void SettingsWindow::moveCustomSlider(std::size_t index, double value) {
+	if (m_restoringStart || !s_startPreset ||
+	    index >= helpers::SLIDERS.size()) {
+		return;
+	}
+	auto& custom = s_startPreset->custom;
+	double* fields[] = {&custom.brightness, &custom.grayness,
+	                    &custom.inversion,  &custom.sepia,
+	                    &custom.hue,        &custom.extraBrightness};
+	*fields[index] = value;
+	m_customLabels[index].Text(
+	    to_hstring(std::string(helpers::SLIDERS[index].label) + " " +
+	               helpers::sliderTooltip(helpers::SLIDERS[index], value)));
+	paintStartPreview();
+	if (m_startPresetChanged) {
+		m_startPresetChanged();
+	}
+	if (!m_startSave) {
+		m_startSave = window.DispatcherQueue().CreateTimer();
+		m_startSave.Interval(std::chrono::milliseconds(400));
+		m_startSave.IsRepeating(false);
+		m_startSave.Tick([weak = weak_from_this()](auto&&, auto&&) {
+			if (auto self = weak.lock()) {
+				self->saveStartPreset();
+			}
+		});
+	}
+	m_startSave.Stop();
+	m_startSave.Start();
+}
+
+void SettingsWindow::saveStartPreset() {
+	if (m_startSave) {
+		m_startSave.Stop();
+	}
+	const auto start = s_startPreset.value_or(helpers::StartPreset{});
+	if (helpers::saveStartPreset(s_startPresetFile, start)) {
+		m_savedStart = start;
+		m_error.IsOpen(false);
+		if (m_startPresetChanged) {
+			m_startPresetChanged();
+		}
+		return;
+	}
+	// back to what the file has, here and in the windows
+	s_startPreset = m_savedStart;
+	showStartPreset();
+	if (m_startPresetChanged) {
+		m_startPresetChanged();
+	}
+	m_error.Severity(InfoBarSeverity::Error);
+	m_error.Title(L"Couldn't save settings");
+	m_error.Message(L"The reading mode was put back. Check that the settings "
 	                L"folder is writable and try again.");
 	m_error.IsOpen(true);
 }

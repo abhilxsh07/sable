@@ -2,6 +2,20 @@
 
 Started: 19 October 2026. Target: the current local alpha source.
 
+## Reading mode (7 December 2026)
+
+start-preset.json has unit tests for missing and damaged files, unknown
+names, Custom values outside their slider's range and a round trip of
+all five modes. The Filter probe saves Redeye to a scratch file and
+checks that a new window and its Home start in it. It then checks that a
+mode set in Settings wins over a chip picked earlier, that Original
+lights no chip, and that Custom starts from its saved sliders, both from
+Settings and from the chip. The Settings probe picks Sepia and Custom in
+the card and checks the file, the preview swatch and the window behind
+Settings. A slider waits for the pause before it's saved, and a failed
+save puts the last mode back. The Settings captures now include the card
+with Custom's sliders open.
+
 ## Panel layout probe (13 November 2026)
 
 The Panels probe opens long.pdf and, maximized and at 1366x768 and
@@ -809,6 +823,7 @@ of related checks, not a claim that every possible input has been tested.
 | S05 | Dark/Obsidian persistence, live changes and PDF isolation | Unit/native/visual | Pass: native persistence/live/startup and sampled captures |
 | S06 | Narrow/short settings windows, labels and clipped controls | Native/visual | Pass: narrow/short bounds and sampled captures; long bindings use ellipsis |
 | S07 | Keyboard-only use, focus visibility, Narrator and high contrast | Desktop | Manual |
+| S08 | Reading mode: saved start, Settings picks, Custom sliders, failed saves | Unit/native | Pass: StartPreset tests, Filter and Settings modes |
 | P01 | Presentation entry/exit, fit, controls and state restoration | Native | Pass |
 | P02 | Presentation links, endpoints, tab changes and close | Native | Pass |
 | P03 | Physical keys, clicks, wheel and touch presentation | Desktop | Manual |
