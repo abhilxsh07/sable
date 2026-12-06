@@ -133,6 +133,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 		</ClCompile>
 		<ClCompile Include="surface_util_test.cpp" />
 		<ClCompile Include="sliders_test.cpp" />
+		<ClCompile Include="start_preset_test.cpp" />
 		<ClCompile Include="settings_test.cpp" />
 		<ClCompile Include="properties_test.cpp" />
 		<ClCompile Include="annotations_test.cpp">
@@ -230,6 +231,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 		<ClCompile Include="..\app\helpers\filter.cpp" />
 		<ClInclude Include="..\app\helpers\sliders.h" />
 		<ClCompile Include="..\app\helpers\sliders.cpp" />
+		<ClInclude Include="..\app\helpers\start_preset.h" />
+		<ClCompile Include="..\app\helpers\start_preset.cpp" />
 		<ClInclude Include="..\app\helpers\settings.h" />
 		<ClCompile Include="..\app\helpers\settings.cpp" />
 		<ClCompile Include="..\app\helpers\store_file.cpp" />
