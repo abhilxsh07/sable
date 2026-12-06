@@ -633,6 +633,75 @@ void TabsTest::filterTick(MainWindow& owner) {
 		break;
 	case 6: {
 		filterValues(owner, {});
+		const auto mode =
+		    [](const char* preset,
+		       helpers::SliderValues custom = {0, 0, 0, 0, 0, 0}) {
+			    helpers::StartPreset start;
+			    start.preset = preset;
+			    start.custom = custom;
+			    return start;
+		    };
+		const helpers::SliderValues sepia{0, 0, 25, 100, 0, -30};
+		const helpers::SliderValues redeye{8, 100, 92, 100, 295, -6};
+		const auto selected = [&](const Button& only) {
+			for (const auto& chip :
+			     {owner.DefaultPreset(), owner.SepiaPreset(),
+			      owner.RedeyePreset(), owner.CustomPreset()}) {
+				check(Automation::AutomationProperties::GetItemStatus(chip) ==
+				          (chip == only ? L"Selected" : L""),
+				      "reading mode chip");
+			}
+		};
+		auto& start = ::SettingsWindow::s_startPreset;
+		check(start == helpers::StartPreset{} &&
+		          owner.m_start == helpers::StartPreset{},
+		      "probe reading mode isn't the default");
+		// a new app reads start-preset.json, and Home shows the same
+		check(helpers::saveStartPreset(::SettingsWindow::s_startPresetFile,
+		                               mode("redeye")),
+		      "reading mode file");
+		start.reset();
+		peerWindow = app.createWindow();
+		check(start == mode("redeye") && peerWindow->m_preset == "redeye" &&
+		          peerWindow->m_values == redeye &&
+		          get_self<HomePage>(peerWindow->Home())->m_preset ==
+		              "redeye" &&
+		          get_self<HomePage>(peerWindow->Home())->m_values == redeye,
+		      "new window ignored the saved reading mode");
+		peerWindow->Close();
+		// a pick in Settings wins over this window's chip, once
+		start = mode("sepia");
+		owner.followStartPreset();
+		filterValues(owner, sepia);
+		selected(owner.SepiaPreset());
+		owner.onPresetClick(owner.RedeyePreset(), {});
+		owner.followStartPreset();
+		filterValues(owner, redeye);
+		// Original has no chip of its own
+		start = mode("original");
+		owner.followStartPreset();
+		filterValues(owner, {0, 0, 0, 0, 0, 0});
+		check(owner.m_preset == "original", "original reading mode");
+		selected(nullptr);
+		// Custom's saved sliders, from Settings and from the chip
+		start = mode("custom", {30, 40, 50, 60, 70, 80});
+		owner.followStartPreset();
+		filterValues(owner, {30, 40, 50, 60, 70, 80});
+		selected(owner.CustomPreset());
+		owner.onPresetClick(owner.DefaultPreset(), {});
+		owner.onPresetClick(owner.CustomPreset(), {});
+		filterValues(owner, {30, 40, 50, 60, 70, 80});
+		owner.onHideConfigurator({}, nullptr);
+		start = mode("default");
+		owner.followStartPreset();
+		filterValues(owner, {});
+		selected(owner.DefaultPreset());
+		std::error_code ignored;
+		std::filesystem::remove(::SettingsWindow::s_startPresetFile, ignored);
+		break;
+	}
+	case 7: {
+		filterValues(owner, {});
 		captureTheme(L"dark-pdf-restored.png");
 		while (!owner.m_tabs.empty()) {
 			owner.closeTab(owner.m_tabs.back().tab);
@@ -642,7 +711,8 @@ void TabsTest::filterTick(MainWindow& owner) {
 		              Visibility::Collapsed,
 		      "home filter controls");
 		status.Text(L"PASS: preset toggles, slider ranges/tooltips, shared "
-		            L"filters, new tabs, window isolation and narrow layout");
+		            L"filters, new tabs, window isolation, reading mode and "
+		            L"narrow layout");
 		probePass(owner.get_strong().as<Window>());
 		timer.Stop();
 		return;

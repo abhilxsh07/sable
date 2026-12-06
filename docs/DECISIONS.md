@@ -4395,3 +4395,28 @@ Setup over alpha.1 waits for an open Sable.exe as well before running the
 old uninstaller, so the old Open with entry and App Paths key go with it.
 A per-app graphics setting someone made for the old path no longer
 applies.
+
+## Reading mode at startup (2026-12-07)
+
+NightPDF always started a window on Default. Sable now starts it in a
+reading mode picked under Settings > General: Default, Sepia, Redeye,
+Original (no filter) or Custom. It's the form of I01 I went with: a mode
+you pick, not the last one used, which still isn't remembered.
+
+It lives in start-preset.json beside config.json, like update-check.json,
+so config.json keeps NightPDF's keys. The file holds the preset name and
+Custom's six slider values under upstream's names (brightness, grayness,
+inversion, sepia, hue, extraBrightness). An unknown name reads as Default
+and a value outside its slider's range reads as 0. Like config.json, it's
+read once, by the first window of a process.
+
+A new window opens in the saved mode, so a PDF opened from Explorer does
+too. Changing it in Settings switches every open window: the one Settings
+was opened from right away, the others when they're next activated. That
+wins over a chip picked earlier in the window, since it's the newer
+choice. The title-bar and Home chips still change one window at a time.
+
+Original has no chip, so a window in it shows none selected. Custom now
+starts from the sliders saved in Settings instead of always from
+"original". They stay at 0 until someone moves them, so the Custom chip
+works as before for anyone who never touches them.
