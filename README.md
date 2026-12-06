@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/abhilxsh07/sable/releases/tag/v1.0.0-alpha.2"><img alt="Release" src="https://img.shields.io/github/v/release/abhilxsh07/sable?include_prereleases&label=release"></a>
+  <a href="https://github.com/abhilxsh07/sable/releases/tag/v1.0.0-alpha.3"><img alt="Release" src="https://img.shields.io/github/v/release/abhilxsh07/sable?include_prereleases&label=release"></a>
 	<a href="https://github.com/abhilxsh07/sable/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/abhilxsh07/sable/total?label=downloads"></a>
   <a href="https://github.com/abhilxsh07/sable/actions/workflows/pull.yaml"><img alt="Build" src="https://github.com/abhilxsh07/sable/actions/workflows/pull.yaml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="License: GPL-2.0-only" src="https://img.shields.io/badge/license-GPL--2.0--only-blue"></a>
@@ -40,7 +40,7 @@ It's about a 5 MB download, runs entirely on your machine, and has no accounts
 and no cloud. The only network request it makes is an update check against
 GitHub, which you can turn off in Settings.
 
-> **Status: alpha.** `v1.0.0-alpha.2` is a preview for testing. The installers
+> **Status: alpha.** `v1.0.0-alpha.3` is a preview for testing. The installers
 > are unsigned, so Windows SmartScreen may warn you. See [Status](#status) for
 > what has and hasn't been checked yet.
 
@@ -115,12 +115,12 @@ The complete list, with what is done and what is left, is in the
 ## Download
 
 Get the files from the
-[v1.0.0-alpha.2 release page](https://github.com/abhilxsh07/sable/releases/tag/v1.0.0-alpha.2).
+[v1.0.0-alpha.3 release page](https://github.com/abhilxsh07/sable/releases/tag/v1.0.0-alpha.3).
 
 | | Installer (recommended) | Portable ZIP |
 |---|---|---|
-| Intel / AMD (x64) | [Sable-v1.0.0-alpha.2-x64-setup.exe](https://github.com/abhilxsh07/sable/releases/download/v1.0.0-alpha.2/Sable-v1.0.0-alpha.2-x64-setup.exe) | [x64.zip](https://github.com/abhilxsh07/sable/releases/download/v1.0.0-alpha.2/Sable-v1.0.0-alpha.2-x64.zip) |
-| Windows on ARM (ARM64) | [Sable-v1.0.0-alpha.2-ARM64-setup.exe](https://github.com/abhilxsh07/sable/releases/download/v1.0.0-alpha.2/Sable-v1.0.0-alpha.2-ARM64-setup.exe) | [ARM64.zip](https://github.com/abhilxsh07/sable/releases/download/v1.0.0-alpha.2/Sable-v1.0.0-alpha.2-ARM64.zip) |
+| Intel / AMD (x64) | [Sable-v1.0.0-alpha.3-x64-setup.exe](https://github.com/abhilxsh07/sable/releases/download/v1.0.0-alpha.3/Sable-v1.0.0-alpha.3-x64-setup.exe) | [x64.zip](https://github.com/abhilxsh07/sable/releases/download/v1.0.0-alpha.3/Sable-v1.0.0-alpha.3-x64.zip) |
+| Windows on ARM (ARM64) | [Sable-v1.0.0-alpha.3-ARM64-setup.exe](https://github.com/abhilxsh07/sable/releases/download/v1.0.0-alpha.3/Sable-v1.0.0-alpha.3-ARM64-setup.exe) | [ARM64.zip](https://github.com/abhilxsh07/sable/releases/download/v1.0.0-alpha.3/Sable-v1.0.0-alpha.3-ARM64.zip) |
 
 - **Installer.** Installs for your user account without asking for an
   administrator. You pick the folder and shortcuts, and at the end you can open
@@ -172,7 +172,7 @@ Settings > Shortcuts.
   format steps, and a GitHub Actions workflow that checks formatting, builds
   x64 and ARM64 and runs the tests on x64. Release ZIPs are built in a stable
   order with a manifest and SHA-256 sums, and the installer is an NSIS script.
-- **Tests.** 903 GoogleTest tests cover the engine, rendering against
+- **Tests.** 907 GoogleTest tests cover the engine, rendering against
   golden images, annotations, forms, export, printing, keybinds and the UI
   logic, along with malformed-input, cache, cancellation and lifetime cases.
 - **Size.** Roughly 46,000 lines of app code and 40,000 lines of tests.
